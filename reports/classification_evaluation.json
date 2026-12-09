@@ -1,0 +1,101 @@
+{
+  "data_source": "synthetic_grievances.csv",
+  "is_synthetic": true,
+  "split_method": "GroupShuffleSplit on template_group_id (70/15/15)",
+  "split_sizes": {
+    "train": 1652,
+    "val": 397,
+    "test": 351
+  },
+  "validation_benchmark": {
+    "LogisticRegression": {
+      "val_accuracy": 0.7809,
+      "val_macro_f1": 0.7628
+    },
+    "LinearSVM": {
+      "val_accuracy": 0.7985,
+      "val_macro_f1": 0.7718
+    }
+  },
+  "selected_model": "LinearSVM",
+  "test_metrics": {
+    "accuracy": 0.9231,
+    "precision_macro": 0.9603,
+    "recall_macro": 0.9357,
+    "macro_f1": 0.9415,
+    "subcategory_accuracy": 0.7379,
+    "avg_inference_ms": 0.3914
+  },
+  "department_f1": {
+    "Electricity": 0.8525,
+    "Health": 0.0,
+    "Municipal": 0.9137,
+    "Other": 1.0,
+    "Police": 0.0,
+    "Water": 1.0
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Electricity",
+      "Health",
+      "Municipal",
+      "Other",
+      "Police",
+      "Water"
+    ],
+    "matrix": [
+      [
+        78,
+        0,
+        27,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        143,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        49,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        54
+      ]
+    ]
+  },
+  "language_detection_metrics": {
+    "accuracy": 0.8519,
+    "macro_f1": 0.8438
+  }
+}

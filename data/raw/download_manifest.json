@@ -1,0 +1,56 @@
+{
+  "timestamp_utc": "2026-12-08T13:25:32.220086+00:00",
+  "sources": {
+    "nyc_311": {
+      "status": "failed",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    "hf_public_grievance": {
+      "status": "downloaded",
+      "http_status": 200,
+      "record_count": 100,
+      "file": "data\\raw\\hf_public_grievance_sample.json",
+      "sample_fields": [
+        "grievance_id",
+        "submission_date",
+        "category",
+        "subcategory",
+        "department",
+        "grievance_text",
+        "state",
+        "district",
+        "city",
+        "locality",
+        "channel",
+        "priority",
+        "status",
+        "resolution_status",
+        "days_open"
+      ]
+    },
+    "hf_codeswitching_te_en": {
+      "status": "unavailable_or_failed",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    "cfpb_complaints": {
+      "http_status": 403,
+      "status": "HTTP Error: Forbidden",
+      "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/"
+    },
+    "ieee_bilingual_civic": {
+      "http_status": 200,
+      "status": "accessible",
+      "url": "https://ieee-dataport.org/documents/bilingual-civic-complaint-classification-dataset-english-and-marathi-public-service"
+    },
+    "cpgrams": {
+      "http_status": 200,
+      "status": "accessible",
+      "url": "https://pgportal.gov.in/"
+    },
+    "ap_puramithra": {
+      "http_status": 200,
+      "status": "accessible",
+      "url": "https://cdma.ap.gov.in/initiatives/puramithra"
+    }
+  }
+}
