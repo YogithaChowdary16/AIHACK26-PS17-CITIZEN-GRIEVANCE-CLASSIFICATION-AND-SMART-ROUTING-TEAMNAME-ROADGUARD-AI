@@ -1,0 +1,14 @@
+backend/
+data/
+models/
+reports/
+scripts/
+docs/
+.venv/
+venv/
+__pycache__/
+*.db
+*.log
+.env
+.env.*
+node_modules/
