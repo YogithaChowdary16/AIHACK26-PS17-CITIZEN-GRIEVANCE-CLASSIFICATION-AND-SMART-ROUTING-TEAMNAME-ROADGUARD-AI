@@ -29,11 +29,15 @@ const DEPARTMENTS = [
 export default function LandingPage({ onNavigate }) {
   const [evalData, setEvalData] = useState(null);
   const [monthlyData, setMonthlyData] = useState(null);
+  const [year, setYear] = useState(new Date().getFullYear());
 
   useEffect(() => {
     api.get('/admin/evaluation').then((r) => setEvalData(r.data)).catch(() => {});
-    api.get('/admin/monthly-analytics').then((r) => setMonthlyData(r.data)).catch(() => {});
   }, []);
+
+  useEffect(() => {
+    api.get('/admin/monthly-analytics', { params: { year } }).then((r) => setMonthlyData(r.data)).catch(() => {});
+  }, [year]);
 
   const acc = evalData?.classification?.test_metrics?.accuracy
     ? `${(evalData.classification.test_metrics.accuracy * 100).toFixed(1)}%`
@@ -48,74 +52,68 @@ export default function LandingPage({ onNavigate }) {
   return (
     <div className="space-y-16 pb-12">
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-3xl bg-[#101B33] text-white p-8 md:p-14 shadow-2xl border border-slate-800">
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#3157D5]/25 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#20C9D8]/15 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="relative overflow-hidden rounded-2xl bg-white text-[#17243A] p-8 md:p-12 shadow-sm border border-slate-200">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="lg:col-span-7 space-y-6"
+            transition={{ duration: 0.4 }}
+            className="lg:col-span-7 space-y-5"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-[#20C9D8]">
-              <Sparkles className="w-3.5 h-3.5" /> Every Complaint Matters. Every Solution Counts.
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#087E8B]/10 border border-[#087E8B]/25 text-xs font-semibold text-[#087E8B]">
+              <Sparkles className="w-3.5 h-3.5" /> Official AI-Assisted Public Grievance Portal
             </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
-              Transforming Citizen Complaints Into{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#20C9D8] to-[#60A5FA]">
-                Actionable Solutions.
-              </span>
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight text-[#12345A]">
+              Your Voice Matters. Every Grievance Deserves a Solution.
             </h1>
-            <p className="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-              An enterprise-grade public sector AI platform for multilingual grievance classification (English, Telugu &amp; Tenglish),
-              transparent urgency scoring, FAISS duplicate detection, and SLA-monitored smart routing.
+            <p className="text-slate-600 text-base max-w-2xl leading-relaxed">
+              Submit civic complaints in English, Telugu, or Hindi. Our AI platform automatically classifies your issue,
+              assesses urgency, checks for duplicates, and routes it to the concerned government department with live SLA tracking.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <button
                 onClick={() => onNavigate('register')}
-                className="bg-[#3157D5] hover:bg-[#2546B8] text-white px-6 py-3.5 rounded-xl font-semibold text-sm flex items-center gap-2 shadow-lg shadow-[#3157D5]/30 transition"
+                className="bg-[#FF9933] hover:bg-[#e68626] text-white px-6 py-3 rounded-xl font-semibold text-sm flex items-center gap-2 shadow-sm transition"
               >
-                Get Started <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => onNavigate('login')}
-                className="bg-white/10 hover:bg-white/15 text-white border border-white/20 px-6 py-3.5 rounded-xl font-semibold text-sm flex items-center gap-2 transition"
-              >
-                Login
+                Submit a Grievance <ArrowRight className="w-4 h-4" />
               </button>
               <button
                 onClick={() => onNavigate('citizen')}
-                className="bg-white/5 hover:bg-white/10 text-[#20C9D8] border border-white/10 px-5 py-3.5 rounded-xl font-semibold text-sm flex items-center gap-2 transition"
+                className="bg-[#12345A] hover:bg-[#0d2642] text-white px-6 py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition"
               >
-                <Search className="w-4 h-4" /> Track Complaint
+                <Search className="w-4 h-4" /> Track Your Complaint
+              </button>
+              <button
+                onClick={() => onNavigate('login')}
+                className="bg-slate-100 hover:bg-slate-200 text-[#12345A] border border-slate-300 px-5 py-3 rounded-xl font-semibold text-sm transition"
+              >
+                Citizen Login
               </button>
             </div>
           </motion.div>
 
-          {/* AI Workflow Visualization */}
+          {/* 6 AI Processing Stages */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
+            initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="lg:col-span-5 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-5 space-y-3"
+            transition={{ duration: 0.4, delay: 0.1 }}
+            className="lg:col-span-5 bg-[#F3F6F9] border border-slate-200 rounded-2xl p-5 space-y-3"
           >
-            <div className="flex items-center justify-between text-xs text-slate-300 pb-2 border-b border-white/10">
-              <span className="font-semibold text-white">Real-Time AI Routing Pipeline</span>
-              <span className="text-[#20C9D8] font-mono">CPU-Ready</span>
+            <div className="flex items-center justify-between text-xs pb-2 border-b border-slate-200">
+              <span className="font-bold text-[#12345A]">6-Stage AI Grievance Processing</span>
+              <span className="text-[#087E8B] font-semibold">Automated</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {WORKFLOW_STEPS.map((step, i) => {
                 const Icon = step.icon;
                 return (
-                  <div key={step.title} className="p-3 rounded-xl bg-white/5 border border-white/10 flex items-start gap-2.5">
-                    <div className="p-1.5 rounded-lg bg-[#3157D5]/30 text-[#20C9D8] shrink-0">
+                  <div key={step.title} className="p-3 rounded-xl bg-white border border-slate-200 flex items-start gap-2.5 shadow-xs">
+                    <div className="p-1.5 rounded-lg bg-[#087E8B]/10 text-[#087E8B] shrink-0">
                       <Icon className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="text-xs font-semibold text-white">{i + 1}. {step.title}</div>
-                      <div className="text-[11px] text-slate-400">{step.desc}</div>
+                      <div className="text-xs font-bold text-[#12345A]">{i + 1}. {step.title}</div>
+                      <div className="text-[11px] text-slate-500">{step.desc}</div>
                     </div>
                   </div>
                 );
@@ -150,9 +148,20 @@ export default function LandingPage({ onNavigate }) {
             <h2 className="text-xl font-bold text-[#101B33]">Monthly Grievance Reports ({monthlyData?.year || new Date().getFullYear()})</h2>
             <p className="text-xs text-slate-500">Horizontal: Months (Jan–Dec) • Vertical: Number of complaints</p>
           </div>
-          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 text-[#3157D5]">
-            Total: {monthlyData?.totals?.total ?? 0} Reports
-          </span>
+          <div className="flex items-center gap-2">
+            <select
+              value={year}
+              onChange={(e) => setYear(Number(e.target.value))}
+              className="border border-slate-300 rounded-xl px-3 py-1 text-xs font-semibold bg-white text-slate-700"
+            >
+              {[2027, 2026, 2025, 2024].map((y) => (
+                <option key={y} value={y}>{y}</option>
+              ))}
+            </select>
+            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 text-[#3157D5]">
+              Total: {monthlyData?.totals?.total ?? 0} Reports
+            </span>
+          </div>
         </div>
         <div className="h-72">
           <ResponsiveContainer width="100%" height="100%">

@@ -220,7 +220,7 @@ export default function AdminDashboard({ onlyDuplicates = false }) {
               onChange={(e) => setYear(Number(e.target.value))}
               className="border border-slate-300 rounded-xl px-3 py-1.5 text-sm font-medium bg-white"
             >
-              {[2026, 2025, 2024].map((y) => (
+              {[2027, 2026, 2025, 2024].map((y) => (
                 <option key={y} value={y}>{y}</option>
               ))}
             </select>
@@ -449,7 +449,7 @@ export default function AdminDashboard({ onlyDuplicates = false }) {
               onChange={(e) => setYear(Number(e.target.value))}
               className="border border-slate-300 rounded-xl px-3 py-1.5 text-sm font-medium bg-white"
             >
-              {[2026, 2025, 2024].map((y) => (
+              {[2027, 2026, 2025, 2024].map((y) => (
                 <option key={y} value={y}>{y}</option>
               ))}
             </select>

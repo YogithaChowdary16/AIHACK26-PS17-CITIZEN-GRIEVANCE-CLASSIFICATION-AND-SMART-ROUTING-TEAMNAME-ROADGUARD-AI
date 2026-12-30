@@ -76,7 +76,7 @@ export default function App() {
       else if (res.data.role === 'admin') setTab('admin');
       else setTab('citizen');
     } catch (err) {
-      setAuthError(err.response?.data?.detail || 'Authentication failed');
+      setAuthError(err.response?.data?.detail || (err.request ? 'Cannot reach backend server (port 8000)' : 'Authentication failed'));
     }
   };
 
@@ -88,8 +88,15 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F7FB] text-[#17243A]">
-      <header className="bg-[#101B33] text-white shadow-lg border-b border-slate-800/80 sticky top-0 z-40">
+    <div className="min-h-screen flex flex-col bg-[#F3F6F9] text-[#17243A]">
+      <div className="h-1.5 w-full bg-gradient-to-r from-[#FF9933] via-white to-[#138808]" />
+      <div className="bg-[#0D2540] text-slate-200 text-[11px] py-1.5 px-4 border-b border-white/10">
+        <div className="max-w-7xl mx-auto flex justify-between items-center">
+          <span>Digital India • Official Public Grievance Redressal Portal</span>
+          <span className="hidden sm:inline text-[#FF9933] font-semibold">24x7 Citizen Grievance Services</span>
+        </div>
+      </div>
+      <header className="bg-[#12345A] text-white shadow-md border-b border-white/10 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
           <button onClick={() => setTab('home')} className="flex items-center gap-3 text-left">
             <div className="p-2 rounded-xl bg-gradient-to-br from-[#3157D5] to-[#20C9D8] shadow-md">
